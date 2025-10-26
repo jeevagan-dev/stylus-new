@@ -1,0 +1,48 @@
+
+pragma solidity ^0.8.23;
+
+interface IMLaaSPlatform  {
+    function init() external;
+
+    function setBackendOperator(address operator, bool status) external;
+
+    function uploadModel(uint256 credit_price, string calldata ipfs_cid) external payable returns (uint256);
+
+    function purchaseCredits(uint256 model_id, uint256 credit_count) external payable;
+
+    function setPlatformFee(uint256 new_fee) external;
+
+    function setApiKeyGenerated(uint256 model_id, address user) external;
+
+    function subscribe(uint8 plan_id) external payable;
+
+    function updatePlanPrice(uint8 plan_id, uint256 new_price) external;
+
+    function withdraw() external;
+
+    function hasApiKey(uint256 model_id, address user) external view returns (bool);
+
+    function getCredits(address user, uint256 model_id) external view returns (uint256);
+
+    function getModelStats(uint256 model_id) external view returns (address, uint256, string memory, uint256, uint256);
+
+    function getUploaderEarnings(address uploader) external view returns (uint256);
+
+    function isActive(address user) external view returns (bool);
+
+    function getSubscription(address user) external view returns (uint8, uint256);
+
+    function remainingDays(address user) external view returns (uint256);
+
+    function getOwner() external view returns (address);
+
+    function getPlatformFee() external view returns (uint256);
+
+    function getModelCounter() external view returns (uint256);
+
+    function getPlanPrices() external view returns (uint256, uint256, uint256);
+
+    function onlyOwner() external view;
+
+    function onlyBackend() external view;
+}
